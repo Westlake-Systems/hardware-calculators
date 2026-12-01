@@ -1,5 +1,7 @@
 # Hardware calculators
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721781.svg)](https://doi.org/10.5281/zenodo.24721781)
+
 The math behind the free electronics calculators on [westlakesys.com/tools](https://westlakesys.com/tools/), as plain TypeScript: pure functions, no dependencies, no DOM. Read it, check it, reuse it.
 
 Each file is the same code the site runs. The interactive versions, with explanations of the inputs, are linked below.
