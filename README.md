@@ -1,7 +1,5 @@
 # Hardware calculators
 
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24721781.svg)](https://doi.org/10.5281/zenodo.24721781)
-
 The math behind the free electronics calculators on [westlakesys.com/tools](https://westlakesys.com/tools/), as plain TypeScript: pure functions, no dependencies, no DOM. Read it, check it, reuse it.
 
 Each file is the same code the site runs. The interactive versions, with explanations of the inputs, are linked below.
@@ -77,6 +75,12 @@ Background: [Why your antenna detunes in the enclosure, and how to retune it](ht
 [`src/i2c.ts`](src/i2c.ts) · Interactive version: [https://westlakesys.com/tools/i2c-pull-up/](https://westlakesys.com/tools/i2c-pull-up/)
 
 The limits on the pull-up resistance from the NXP I2C-bus specification (UM10204 Rev. 7.0, Tables 10 and 11 and Section 7), each at the worst end of the supply and resistor tolerances. Low end: the weakest driver sinking the pull-up current at its low level, Rp ≥ (VDD,max − VOL) / IOL − Rs (0.4 V at 3 mA in Standard-mode and Fast-mode, 20 mA in Fast-mode Plus; 0.2·VDD at 2 mA at 2 V and below; optionally 6 mA at 0.6 V or a datasheet figure), and with series resistors the low level held 0.1·VDD below VIL, VOL + Rs·I ≤ 0.2·VDD. A supply range that spans 2 V is checked on both sides of it; a driver whose rated VOL is already above 0.2·VDD is flagged. High end: the 30 % to 70 % rise time of an RC edge, 0.8473·Rp·Cb ≤ tr (1000, 300 or 120 ns), and the input leakage, Rp ≤ 0.1·VDD,min / ΣIi. Pull-ups already on the bus are combined in parallel. It lists standard values (E12, E24, E96) in the range, checks a value against every limit, and when the rise time cannot be met gives the clock the bus can still run at, fmax = 1 / (tLOW + tHIGH + tr + tf) (the specification's Equation 3). Checked against TI SLVA689A, the specification's worked figures, and by brute force, in [`validation/i2c/`](validation/i2c/).
+
+## Linear regulator (LDO) thermal calculator
+
+[`src/ldo.ts`](src/ldo.ts) · Interactive version: [https://westlakesys.com/tools/ldo-thermal/](https://westlakesys.com/tools/ldo-thermal/)
+
+The heat in a linear regulator, P = (Vin − Vout) · Iout + Vin · Ignd, and the junction temperature Tj = Ta + P · RthJA, at the nominal input and output and at the worst thermal corner: the highest input with the lowest output, Vout · (1 − tolerance). The input is a minimum, nominal and maximum, or a nominal with a tolerance. From the same equation it solves the power the package can shed, P,max = (Tj,max − Ta) / RthJA, the largest load current at the worst corner (counting Vin,max · Ignd), and the largest RthJA and ambient temperature, each to the rated Tj,max and to a design target a margin below it. The dropout check takes the opposite corner: Vin,min against Vout,max + Vdo,max. A peak load gives its power at the worst corner, and an optional bench check gives Tj = Tcase,top + P · ΨJT (JEDEC JESD51-12). It also generates the derating curve of maximum load current against ambient temperature. Hand-worked numbers for four presets, the corners and the limits (each solved limit run back through the forward equation) are checked in [`validation/ldo/`](validation/ldo/).
 
 ## Using the code
 
