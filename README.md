@@ -86,6 +86,29 @@ The heat in a linear regulator, P = (Vin − Vout) · Iout + Vin · Ignd, and th
 
 The files run as they are in any TypeScript setup, or directly in Node 22.6 or later (`node --experimental-strip-types`, on by default from Node 23.6). Each exports its input types, a set of example inputs, and the calculation functions.
 
+## Use from Claude Code, Cursor, or any MCP client
+
+All 11 calculators here, plus the compliance planner and 12 hardware design-review checklists, are also served live over Streamable HTTP MCP at `https://westlakesys.com/mcp` (no API key or local install required).
+
+```json
+{
+  "mcpServers": {
+    "westlake-systems": {
+      "type": "http",
+      "url": "https://westlakesys.com/mcp"
+    }
+  }
+}
+```
+
+For Claude Code CLI:
+
+```bash
+claude mcp add --transport http westlake-systems https://westlakesys.com/mcp
+```
+
+Server card: [https://westlakesys.com/.well-known/mcp/server-card.json](https://westlakesys.com/.well-known/mcp/server-card.json). Starter pre-flight rules for AI-assisted KiCad repos: [Westlake-Systems/ai-hardware-preflight](https://github.com/Westlake-Systems/ai-hardware-preflight).
+
 ## Corrections
 
 Spotted an error? Open an issue, or email info@westlakesys.com.
