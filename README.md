@@ -24,7 +24,7 @@ Background: [Why UWB range falls short of the datasheet](https://westlakesys.com
 
 [`src/crystal.ts`](src/crystal.ts) · Interactive version: [https://westlakesys.com/tools/crystal-load-caps/](https://westlakesys.com/tools/crystal-load-caps/)
 
-Pierce oscillator, one capacitor from each crystal pin to ground. The crystal sees the two in series plus the stray capacitance: CL = C1·C2 / (C1 + C2) + Cstray, so with equal capacitors C = 2 × (CL − Cstray). With the optional crystal and oscillator data it also estimates the pulling and the oscillator gain margin.
+Pierce oscillator, one capacitor from each crystal pin to ground, in parallel with Cboard + Cchip on that pin before the two sides combine in series: CL = (C1 + Cp)(C2 + Cp) / (C1 + C2 + 2·Cp) with Cp = Cboard + Cchip. For equal capacitors this simplifies to C = 2 × CL − Cboard − Cchip. With the optional crystal and oscillator data it also estimates the pulling and the oscillator gain margin.
 
 ## PCB trace width calculator
 
